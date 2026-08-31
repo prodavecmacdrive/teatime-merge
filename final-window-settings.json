@@ -1,0 +1,28 @@
+{
+  "overlay": {
+    "color": "#0a0510",
+    "fillAlpha": 0.78,
+    "depth": 1000
+  },
+  "failText": {
+    "text": "FAIL",
+    "fontSize": "84px",
+    "color": "#ff2a2a",
+    "stroke": "#2b0000",
+    "strokeThickness": 10,
+    "fontFamily": "inter_18pt-regular, Inter_18pt-Regular, Inter, sans-serif",
+    "y": -140,
+    "depth": 1005
+  },
+  "tryAgainButton": {
+    "winY": 0,
+    "lossY": 110,
+    "scale": 0.4,
+    "depth": 1005
+  },
+  "helper": {
+    "depth": 1010,
+    "scale": 0.25,
+    "delay": 2000
+  }
+}

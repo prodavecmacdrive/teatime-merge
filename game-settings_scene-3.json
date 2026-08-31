@@ -1,0 +1,107 @@
+{
+  "game": {
+    "gameFinalTime": 0,
+    "contentArrays": {
+      "Pets": [
+        "CAT",
+        "DOG",
+        "PARROT",
+        "HAMSTER"
+      ],
+      "Electronics": [
+        "SOLDERING_IRON",
+        "MULTIMETER",
+        "BATTERY",
+        "WIRES"
+      ],
+      "Transport": [
+        "Transport_CAR",
+        "Transport_PLANE",
+        "Transport_SHIP",
+        "Transport_TRAIN"
+      ],
+      "Weather": [
+        "Weather_SUN",
+        "Weather_RAIN",
+        "Weather_SNOW",
+        "Weather_LIGHTNING"
+      ],
+      "Clothes": [
+        "Clothes_T-SHIRT",
+        "Clothes_JEANS",
+        "Clothes_JACKET",
+        "Clothes_SNEAKERS"
+      ],
+      "School": [
+        "School_BACKPACK",
+        "School_NOTEBOOK",
+        "School_PENCIL",
+        "School_TEXTBOOK"
+      ],
+      "Gardening": [
+        "Gardening_WATERING_CAN",
+        "Gardening_PRUNER",
+        "Gardening_TROWEL",
+        "Gardening_SEED_PACKET"
+      ],
+      "Tools": [
+        "Tools_HAMMER",
+        "Tools_SCREWDRIVER",
+        "Tools_WRENCH",
+        "Tools_TAPE_MEASURE"
+      ]
+    },
+    "targetRecipe": [
+      "Bun",
+      "Patty",
+      "Cheese",
+      "Lettuce",
+      "Patty",
+      "Tomato"
+    ],
+    "helperTimeout": 3000,
+    "movesCount": 2,
+    "uiCheckmarkCoords": [
+      {
+        "x": 130,
+        "y": 70
+      },
+      {
+        "x": 300,
+        "y": 70
+      },
+      {
+        "x": 130,
+        "y": 105
+      },
+      {
+        "x": 300,
+        "y": 105
+      },
+      {
+        "x": 130,
+        "y": 140
+      }
+    ],
+    "popEffect": {
+      "depth": 450,
+      "minSpeedY": -40,
+      "maxSpeedY": -150,
+      "minSpeedX": -35,
+      "maxSpeedX": 35,
+      "gravityY": -20,
+      "startScale": 0.01,
+      "endScale": 0.04,
+      "blendMode": "ADD",
+      "lifespan": 1000,
+      "quantity": 8,
+      "emitterStopDelay": 120,
+      "systemDestroyDelay": 1800
+    },
+    "bubbleScaleRange": [
+      1.05,
+      1.19
+    ],
+    "initialBubbleCount": 24
+  }
+}

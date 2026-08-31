@@ -1,0 +1,154 @@
+{
+  "game": {
+    "timeLimit": 30,
+    "gameFinalTime": 3000,
+    "movesCount": 37,
+    "helperTimeout": 3000,
+    "orderTargetLevel": 6,
+    "orderTargetCount": 1,
+    "orderNumberText": "ORDER #1",
+    "cocktailNames": {
+      "1": "green tea",
+      "2": "turkish coffee",
+      "3": "americano",
+      "4": "turkish cay",
+      "5": "roobia",
+      "6": "hibiscus",
+      "7": "white",
+      "8": "latte",
+      "9": "pepermint",
+      "10": "boba"
+    },
+    "orderBoard": {
+      "px": 105,
+      "py": -785,
+      "scale": 0.62,
+      "headerText": {
+        "text": "ORDER #1",
+        "offsetX": 0,
+        "offsetY": -108,
+        "angle": 3,
+        "fontSize": "37px",
+        "fontFamily": "inter_18pt-regular, Inter_18pt-Regular, Inter, sans-serif",
+        "color": "#462711",
+        "fontStyle": "bold"
+      },
+      "targetIcon": {
+        "offsetX": -6,
+        "offsetY": -18,
+        "angle": 6,
+        "scale": 0.82
+      },
+      "recipeText": {
+        "offsetX": -10,
+        "offsetY": 68,
+        "angle": 4,
+        "fontSize": "35px",
+        "fontFamily": "inter_18pt-regular, Inter_18pt-Regular, Inter, sans-serif",
+        "color": "#462711",
+        "fontStyle": "bold"
+      }
+    },
+    "movesCounter": {
+      "px": 0,
+      "py": -1040,
+      "scale": 0.66,
+      "initialMoves": 37,
+      "countText": {
+        "offsetX": -66,
+        "offsetY": 112,
+        "fontSize": "58px",
+        "fontFamily": "inter_18pt-regular, Inter_18pt-Regular, Inter, sans-serif",
+        "color": "#462711",
+        "fontStyle": "bold"
+      },
+      "labelText": {
+        "text": "moves",
+        "offsetX": 40,
+        "offsetY": 122,
+        "fontSize": "36px",
+        "fontFamily": "inter_18pt-regular, Inter_18pt-Regular, Inter, sans-serif",
+        "color": "#5a3418",
+        "fontStyle": "bold"
+      }
+    },
+    "initialTablePucks": [
+      {
+        "level": 1,
+        "x": -115,
+        "y": -145
+      },
+      {
+        "level": 3,
+        "x": -95,
+        "y": -105
+      },
+      {
+        "level": 3,
+        "x": 110,
+        "y": -145
+      }
+    ],
+    "shooterLevel": 1,
+    "tableBounds": {
+      "top": -190,
+      "bottom": 200,
+      "topLeftX": -145,
+      "topRightX": 145,
+      "bottomLeftX": -215,
+      "bottomRightX": 215,
+      "startLineY": 115,
+      "shooterSpawnY": 145,
+      "startLineMinX": -165,
+      "startLineMaxX": 165,
+      "perspectiveScaleTop": 0.85,
+      "perspectiveScaleBottom": 1.05,
+      "highlight": true,
+      "highlightColor": "#00ff00",
+      "highlightAlpha": 0
+    },
+    "physics": {
+      "friction": 0.945,
+      "shootSpeed": 25,
+      "perspectiveThrowFactor": 1.0,
+      "mergeMomentumFactor": 0.45,
+      "maxSpeed": 35,
+      "puckRadius": 32,
+      "bounceRestitution": 0.82,
+      "stopVelocity": 0.08
+    },
+    "customer": {
+      "spineKey": "cat 2",
+      "skin": "default",
+      "idleAnimation": "Idle",
+      "happyAnimation": "Happy",
+      "sadAnimation": "Sad",
+      "smileAnimation": "Smile",
+      "moodAnimations": [
+        "Happy",
+        "Smile",
+        "Sad"
+      ],
+      "moodIntervalMin": 2000,
+      "moodIntervalMax": 6000,
+      "px": -90,
+      "py": -790,
+      "lx": -90,
+      "ly": -790,
+      "scale": 0.82
+    },
+    "depths": {
+      "windowBg": 5,
+      "customer": 10,
+      "roomBg": 20,
+      "startLine": 30,
+      "orderBg": 50,
+      "moviesBg": 60,
+      "pucks": 75,
+      "particles": 76,
+      "instructionBg": 80,
+      "helper": 999,
+      "finalWindow": 1000
+    }
+  }
+}

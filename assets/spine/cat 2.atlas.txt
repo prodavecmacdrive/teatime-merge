@@ -1,0 +1,111 @@
+
+cat 2.png
+size: 395,536
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Body
+  rotate: true
+  xy: 2, 161
+  size: 170, 207
+  orig: 172, 207
+  offset: 0, 0
+  index: -1
+Cap
+  rotate: true
+  xy: 288, 187
+  size: 126, 96
+  orig: 183, 103
+  offset: 18, 7
+  index: -1
+Head
+  rotate: false
+  xy: 2, 333
+  size: 234, 201
+  orig: 234, 201
+  offset: 0, 0
+  index: -1
+M_classic
+  rotate: true
+  xy: 230, 2
+  size: 37, 35
+  orig: 37, 35
+  offset: 0, 0
+  index: -1
+M_happy
+  rotate: false
+  xy: 230, 113
+  size: 56, 52
+  orig: 56, 52
+  offset: 0, 0
+  index: -1
+M_normal
+  rotate: false
+  xy: 230, 41
+  size: 47, 33
+  orig: 47, 33
+  offset: 0, 0
+  index: -1
+M_shocked
+  rotate: true
+  xy: 230, 76
+  size: 35, 49
+  orig: 35, 49
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 288, 46
+  size: 89, 139
+  orig: 92, 142
+  offset: 3, 2
+  index: -1
+classic
+  rotate: false
+  xy: 238, 315
+  size: 154, 62
+  orig: 154, 62
+  offset: 0, 0
+  index: -1
+classic closed
+  rotate: false
+  xy: 238, 379
+  size: 154, 63
+  orig: 154, 63
+  offset: 0, 0
+  index: -1
+closed
+  rotate: true
+  xy: 211, 167
+  size: 146, 75
+  orig: 146, 75
+  offset: 0, 0
+  index: -1
+happy
+  rotate: true
+  xy: 82, 12
+  size: 147, 74
+  orig: 147, 74
+  offset: 0, 0
+  index: -1
+hey
+  rotate: true
+  xy: 2, 10
+  size: 149, 78
+  orig: 149, 78
+  offset: 0, 0
+  index: -1
+sad
+  rotate: true
+  xy: 158, 12
+  size: 147, 70
+  orig: 147, 70
+  offset: 0, 0
+  index: -1
+shocked
+  rotate: false
+  xy: 238, 444
+  size: 155, 90
+  orig: 155, 90
+  offset: 0, 0
+  index: -1
