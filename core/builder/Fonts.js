@@ -1,52 +1,98 @@
 const fs = require('fs');
 const fetch = require('fetch-base64');
+const path = require('path');
 
 module.exports.load = function() {
-	this.fonts = '';
+    this.fonts = '';
 
     fs.readdir('assets/fonts', (err, names) => {
-        let font = false;
-        let currentVersionFonts = [];
-            
-        for (const title of names) {
-            const type = title.slice(title.length - 3, title.length);
-            (type === 'ttf') ? font = true : fs.unlinkSync('assets/fonts/' + title);
-        }
-        
-        let files = [];
-        for (const title of names) {
-            const name = title.slice(0, -4);
-            
-            this.isCurrentVersionAsset(name, 'fonts') && files.push(title);
-        }
-
-        if(names.length === 0 || files.length === 0 || !font) {
-            this.resources += 'window.App.resources.fonts = ' + "'" + 'Arial.ttf' + "'" + ';';
+        if (err || !names) {
+            this.resources += "window.App.resources.fonts = 'Arial.ttf';";
             this.fontsLoaded = true;
             this.loadChunck();
-                
             return;
         }
 
-        for (let i = 0; i < files.length; i++) {
-            fetch.local('assets/fonts/' + files[i]).then((data) => {
-                fs.readFile('core/template/font.html', 'utf8', (err, font) => {
-                    const name = files[i].toLocaleLowerCase().slice(0, -4);
-                    font = font.replace('name', name);
-                    font = font.replace('{data}', data[0]);
-                    font = font.replace('name2', name);
-                    this.fonts += font;
-                    
+        const validExtensions = ['.ttf', '.woff2', '.woff', '.otf'];
+        let fontFiles = [];
+
+        for (const title of names) {
+            const ext = path.extname(title).toLowerCase();
+            if (validExtensions.includes(ext)) {
+                const nameWithoutExt = path.parse(title).name;
+                if (this.isCurrentVersionAsset(nameWithoutExt, 'fonts')) {
+                    fontFiles.push(title);
+                }
+            }
+        }
+
+        if (fontFiles.length === 0) {
+            this.resources += "window.App.resources.fonts = 'Arial.ttf';";
+            this.fontsLoaded = true;
+            this.loadChunck();
+            return;
+        }
+
+        let loadedCount = 0;
+        let currentVersionFonts = [];
+
+        for (let i = 0; i < fontFiles.length; i++) {
+            const file = fontFiles[i];
+            const ext = path.extname(file).toLowerCase();
+            const rawName = path.parse(file).name;
+            const fontName = rawName.toLowerCase();
+
+            let format = 'truetype';
+            let mime = 'font/ttf';
+            if (ext === '.woff2') {
+                format = 'woff2';
+                mime = 'font/woff2';
+            } else if (ext === '.woff') {
+                format = 'woff';
+                mime = 'font/woff';
+            } else if (ext === '.otf') {
+                format = 'opentype';
+                mime = 'font/otf';
+            }
+
+            fetch.local('assets/fonts/' + file).then((data) => {
+                const base64Data = data[0];
+                const fontCss = `<style media='screen' type='text/css'>
+@font-face {
+    font-family: '${fontName}';
+    src: url('data:${mime};charset=utf-8;base64,${base64Data}') format('${format}');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: '${rawName}';
+    src: url('data:${mime};charset=utf-8;base64,${base64Data}') format('${format}');
+    font-weight: normal;
+    font-style: normal;
+}
+</style>
+<div style='font-family: "${fontName}"; position:absolute; left:-1000px; visibility:hidden;'>.</div>
+<div style='font-family: "${rawName}"; position:absolute; left:-1000px; visibility:hidden;'>.</div>`;
+                this.fonts += fontCss;
+
+                loadedCount++;
+                if (loadedCount === fontFiles.length) {
                     this.fontsLoaded = true;
                     this.loadChunck();
-                });
-            }).catch((reason) => {});
+                }
+            }).catch((reason) => {
+                console.error(`[Fonts] Error loading font ${file}:`, reason);
+                loadedCount++;
+                if (loadedCount === fontFiles.length) {
+                    this.fontsLoaded = true;
+                    this.loadChunck();
+                }
+            });
 
-            currentVersionFonts.push(files[i]);
+            currentVersionFonts.push(file);
         }
-        
+
         currentVersionFonts.push('Arial.ttf');
-            
         this.resources += 'window.App.resources.fonts = ' + "'" + currentVersionFonts + "'" + ';';
     });
-}
+};
