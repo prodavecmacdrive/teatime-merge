@@ -53,7 +53,7 @@ export default class FinalWindow {
         this._failText.lx = 0; this._failText.ly = failY;
         this._container.add(this._failText);
 
-        // 3. "Try Again" / "Play Now" Button (Depth 105)
+        // 3. "Try Again" / "Play Now" Button (Depth 105, compensated for 20% texture size: 1238 / 248)
         const btnTexture = this._scene.textures.exists('try_again') ? 'try_again' : 'final_window_btn';
         this._tryAgainBtn = this._scene.add.sprite(0, 0, btnTexture);
         this._tryAgainBtn.setOrigin(0.5, 0.5);
@@ -64,7 +64,7 @@ export default class FinalWindow {
         this._tryAgainBtn.setAlign('Center');
         this._tryAgainBtn.px = 0; this._tryAgainBtn.py = 0;
         this._tryAgainBtn.lx = 0; this._tryAgainBtn.ly = 0;
-        const btnBaseScale = btnCfg.scale !== undefined ? btnCfg.scale : 0.4;
+        const btnBaseScale = (btnCfg.scale !== undefined ? btnCfg.scale : 0.4) * (1238 / 248);
         this._tryAgainBtn.pScaleX = this._tryAgainBtn.pScaleY = btnBaseScale;
         this._tryAgainBtn.lScaleX = this._tryAgainBtn.lScaleY = btnBaseScale;
         this._tryAgainBtn.setInteractive();
@@ -74,18 +74,19 @@ export default class FinalWindow {
         });
         this._container.add(this._tryAgainBtn);
 
-        // 4. Helper Hand Sprite on Endcard (Depth 1010)
+        // 4. Helper Hand Sprite on Endcard (Depth 1010, compensated for 20% texture size: 830 / 166)
+        const helperBaseScale = (helperCfg.scale || 0.25) * (830 / 166);
         this._helperSprite = this._scene.add.sprite(0, 0, 'helper');
         this._helperSprite.setOrigin(-0.4, -0.2); // Pivot at fingertip
         this._helperSprite.setDepth(helperCfg.depth || 1010);
-        this._helperSprite.setScale(helperCfg.scale || 0.25);
+        this._helperSprite.setScale(helperBaseScale);
         this._helperSprite.setAlpha(0);
         this._helperSprite.addProperties(['pos', 'scale']);
         this._helperSprite.setAlign('Center');
         this._helperSprite.px = 0; this._helperSprite.py = 0;
         this._helperSprite.lx = 0; this._helperSprite.ly = 0;
-        this._helperSprite.pScaleX = this._helperSprite.pScaleY = helperCfg.scale || 0.25;
-        this._helperSprite.lScaleX = this._helperSprite.lScaleY = helperCfg.scale || 0.25;
+        this._helperSprite.pScaleX = this._helperSprite.pScaleY = helperBaseScale;
+        this._helperSprite.lScaleX = this._helperSprite.lScaleY = helperBaseScale;
         this._helperSprite.setVisible(false);
         this._container.add(this._helperSprite);
     }
@@ -130,7 +131,7 @@ export default class FinalWindow {
         const btnCfg = SETTINGS.tryAgainButton || {};
         const helperCfg = SETTINGS.helper || {};
         const winY = btnCfg.winY !== undefined ? btnCfg.winY : 0;
-        const btnScale = btnCfg.scale !== undefined ? btnCfg.scale : 0.4;
+        const btnScale = (btnCfg.scale !== undefined ? btnCfg.scale : 0.4) * (1238 / 248);
         const helperDelay = helperCfg.delay !== undefined ? helperCfg.delay : 2000;
 
         // 1. Display blurred background overlay
@@ -188,7 +189,7 @@ export default class FinalWindow {
         const btnCfg = SETTINGS.tryAgainButton || {};
         const helperCfg = SETTINGS.helper || {};
         const lossY = btnCfg.lossY !== undefined ? btnCfg.lossY : 110;
-        const btnScale = btnCfg.scale !== undefined ? btnCfg.scale : 0.4;
+        const btnScale = (btnCfg.scale !== undefined ? btnCfg.scale : 0.4) * (1238 / 248);
         const helperDelay = helperCfg.delay !== undefined ? helperCfg.delay : 2000;
 
         // 1. Red "FAIL" text appears first
@@ -243,11 +244,11 @@ export default class FinalWindow {
         if (!this._helperSprite || !this._tryAgainBtn) return;
 
         const helperCfg = SETTINGS.helper || {};
-        const baseHelperScale = helperCfg.scale !== undefined ? helperCfg.scale : 0.25;
+        const baseHelperScale = (helperCfg.scale !== undefined ? helperCfg.scale : 0.25) * (830 / 166);
         const pressHelperScale = baseHelperScale * 0.82;
         const releaseHelperScale = baseHelperScale * 1.05;
 
-        const baseBtnScale = btnScale !== undefined ? btnScale : ((SETTINGS.tryAgainButton && SETTINGS.tryAgainButton.scale) || 0.4);
+        const baseBtnScale = btnScale !== undefined ? btnScale : (((SETTINGS.tryAgainButton && SETTINGS.tryAgainButton.scale) || 0.4) * (1238 / 248));
         const pressedBtnScale = baseBtnScale * 0.91;
 
         const startX = targetX + 25;

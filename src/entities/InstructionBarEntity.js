@@ -30,6 +30,7 @@ export default class InstructionBarEntity {
     _buildBar() {
         this.bg = this.scene.add.sprite(0, 0, 'intrustion_bg');
         this.bg.setOrigin(0.5, 0.5);
+        this.bg.setScale(929 / 279);
         this.container.add(this.bg);
 
         // Display cocktails level 1 to 10 horizontally across the banner
@@ -43,7 +44,7 @@ export default class InstructionBarEntity {
             if (this.scene.textures.exists(textureKey)) {
                 const icon = this.scene.add.sprite(startX + (lvl - 1) * stepX, -2, textureKey);
                 icon.setOrigin(0.5, 0.5);
-                icon.setScale(0.32 + ((14 - lvl) * 0.02));
+                icon.setScale((0.32 + ((14 - lvl) * 0.02)) * 2.0);
                 this.container.add(icon);
             }
         }

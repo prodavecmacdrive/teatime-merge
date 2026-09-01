@@ -39,9 +39,10 @@ export default class OrderBoardEntity {
         const iconCfg = this.config.targetIcon || {};
         const recipeCfg = this.config.recipeText || {};
 
-        // Board Background Sprite
+        // Board Background Sprite (Compensate for 30% texture size: 261 / 78)
         this.bg = this.scene.add.sprite(0, 0, 'order_bg');
         this.bg.setOrigin(0.5, 0.5);
+        this.bg.setScale(261 / 78);
         this.container.add(this.bg);
 
         // Header Text: "ORDER #1"
@@ -60,12 +61,12 @@ export default class OrderBoardEntity {
         this.headerText.setAlpha(0);
         this.container.add(this.headerText);
 
-        // Target Cocktail Icon
+        // Target Cocktail Icon (Compensate for 50% puck texture size: 2.0x)
         const textureKey = `puck_lvl_${this.targetLevel}`;
         const iconX = iconCfg.offsetX !== undefined ? iconCfg.offsetX : 0;
         const iconY = iconCfg.offsetY !== undefined ? iconCfg.offsetY : -30;
         const iconAngle = iconCfg.angle !== undefined ? iconCfg.angle : 0;
-        this.targetIconScale = iconCfg.scale !== undefined ? iconCfg.scale : 0.65;
+        this.targetIconScale = (iconCfg.scale !== undefined ? iconCfg.scale : 0.65) * 2.0;
 
         this.targetIcon = this.scene.add.sprite(iconX, iconY, textureKey);
         this.targetIcon.setOrigin(0.5, 0.5);

@@ -19,7 +19,7 @@ export default class TutorialHelperSystem {
         this.helperSprite = this.scene.add.sprite(0, 0, 'helper');
         this.helperSprite.setOrigin(0.3, 0.15); // Pivot at fingertip
         this.helperSprite.setDepth(this.depth);
-        this.helperSprite.setScale(0.25);
+        this.helperSprite.setScale(0.25 * (830 / 166));
         this.helperSprite.setAlpha(0);
         this.helperSprite.setVisible(false);
 
@@ -57,7 +57,7 @@ export default class TutorialHelperSystem {
         const leftX = tableX - 80 * tableScale;
         const rightX = tableX + 80 * tableScale;
         const centerX = tableX;
-        const baseScale = 0.25 * tableScale;
+        const baseScale = 0.25 * (830 / 166) * tableScale;
         const pressedScale = baseScale * 0.82;
 
         this.helperSprite.setDepth(this.depth);

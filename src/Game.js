@@ -56,6 +56,7 @@ export default class Game extends ParentScene {
         const depths = this.SETTINGS.depths || {};
 
         // 1. Window Background (visible through room_bg window arch)
+        const windowBgScale = 0.95 * (1058 / 227);
         this.windowBg = this.add.sprite(0, 0, 'window_bg');
         this.windowBg.setOrigin(0.5, 0.5);
         this.windowBg.setDepth(depths.windowBg || 5);
@@ -65,8 +66,8 @@ export default class Game extends ParentScene {
         this.windowBg.py = -770;
         this.windowBg.lx = 0;
         this.windowBg.ly = -770;
-        this.windowBg.pScaleX = this.windowBg.pScaleY = 0.95;
-        this.windowBg.lScaleX = this.windowBg.lScaleY = 0.95;
+        this.windowBg.pScaleX = this.windowBg.pScaleY = windowBgScale;
+        this.windowBg.lScaleX = this.windowBg.lScaleY = windowBgScale;
         this.mainContainer.add(this.windowBg);
 
         // 2. Customer Cat (inside window, behind room_bg wall)
@@ -102,8 +103,9 @@ export default class Game extends ParentScene {
         this.roomBg.py = 0;
         this.roomBg.lx = 0;
         this.roomBg.ly = 0;
-        this.roomBg.pScaleX = this.roomBg.pScaleY = 0.52;
-        this.roomBg.lScaleX = this.roomBg.lScaleY = 0.52;
+        const initialBgScale = 1011 / 584;
+        this.roomBg.pScaleX = this.roomBg.pScaleY = initialBgScale;
+        this.roomBg.lScaleX = this.roomBg.lScaleY = initialBgScale;
         this.mainContainer.add(this.roomBg);
     }
 
@@ -594,15 +596,15 @@ export default class Game extends ParentScene {
         const scale = this.game.size?.scale || 1;
         const scaledHeight = this.scale.height / scale;
 
-        // Scale room_bg height to always exactly match the window height (100% height)
-        const bgFillScale = scaledHeight / 1945;
+        // Scale room_bg height to always exactly match the screen height (100% height) while maintaining aspect ratio
+        const bgHeight = this.roomBg.height || 584;
+        const bgFillScale = scaledHeight / bgHeight;
         this.roomBg.pScaleX = this.roomBg.pScaleY = bgFillScale;
         this.roomBg.lScaleX = this.roomBg.lScaleY = bgFillScale;
         this.roomBg.setScale(bgFillScale);
 
-        // Scale factor relative to base scale
-        const baseBgScale = 0.52;
-        const relativeScale = bgFillScale / baseBgScale;
+        // Scale factor relative to baseline design height (1011px)
+        const relativeScale = scaledHeight / 1011;
 
         // 1. Table Container (and tableBounds, pucks, start line)
         if (this.tableContainer) {
@@ -618,7 +620,7 @@ export default class Game extends ParentScene {
 
         // 2. Window Background
         if (this.windowBg) {
-            const baseScale = 0.95 * relativeScale;
+            const baseScale = 0.95 * (1058 / 227) * relativeScale;
             this.windowBg.pScaleX = this.windowBg.pScaleY = baseScale;
             this.windowBg.lScaleX = this.windowBg.lScaleY = baseScale;
             this.windowBg.setScale(baseScale);

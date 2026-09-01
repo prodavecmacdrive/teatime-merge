@@ -47,6 +47,7 @@ export default class MovesCounterEntity {
 
         this.bg = this.scene.add.sprite(0, 0, textureKey);
         this.bg.setOrigin(0.5, 0.5);
+        this.bg.setScale(309 / 93);
         this.container.add(this.bg);
 
         // Number text placed in the plaque area beneath ropes

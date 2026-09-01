@@ -43,8 +43,8 @@ export default class PuckEntity {
         const sprite = this.scene.add.sprite(0, 0, textureKey);
         sprite.setOrigin(0.5, 1.0);
         
-        // Base scale adjustment for consistent puck sizes
-        const baseScale = 0.65;
+        // Base scale adjustment for consistent puck sizes (Compensate for 50% texture: 2.0x)
+        const baseScale = 0.65 * 2.0;
         sprite.setScale(baseScale);
         container.add(sprite);
 

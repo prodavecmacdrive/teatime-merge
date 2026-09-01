@@ -45,9 +45,11 @@ export default class Timer extends Phaser.GameObjects.Container {
 
     _build() {
         const cfg = SETTINGS;
+        const S = 582 / 175; // Texture compensation factor for 30% texture size
 
         // Background
         this._bg = this.scene.add.image(0, 0, 'timer_bg');
+        this._bg.setScale(S);
         this._bg.setDepth((cfg.bg && cfg.bg.depth) || 0);
         this.add(this._bg);
 
@@ -78,9 +80,10 @@ export default class Timer extends Phaser.GameObjects.Container {
         // Crown button – bottom-centre anchored to the top edge of the bg
         const btnCfg = cfg.btn || {};
         this._btnBaseX = btnCfg.offsetX || -26;
-        this._btnBaseY = -this._bg.height * 0.5 + (btnCfg.topOffsetY !== undefined ? btnCfg.topOffsetY : 16);
+        this._btnBaseY = -this._bg.displayHeight * 0.5 + (btnCfg.topOffsetY !== undefined ? btnCfg.topOffsetY : 16);
         this._btn = this.scene.add.image(this._btnBaseX, this._btnBaseY, 'timer_btn');
         this._btn.setOrigin(0.5, 1.0);
+        this._btn.setScale(S);
         this._btn.setDepth(btnCfg.depth || 2);
         this.add(this._btn);
 
@@ -89,6 +92,7 @@ export default class Timer extends Phaser.GameObjects.Container {
         const arrowSCfg = cfg.arrowS || {};
         this._arrowS = this.scene.add.image(arrowSCfg.offsetX || -24.5, (arrowSCfg.offsetY || -18) + clockCenterOffsetY, 'timer_arrow_s');
         this._arrowS.setOrigin(0.5, 0.5);
+        this._arrowS.setScale(S);
         this._arrowS.setDepth(arrowSCfg.depth || 4);
         this.add(this._arrowS);
 
@@ -96,6 +100,7 @@ export default class Timer extends Phaser.GameObjects.Container {
         const arrowMsCfg = cfg.arrowMs || {};
         this._arrowMs = this.scene.add.image(arrowMsCfg.offsetX || -24.5, (arrowMsCfg.offsetY || -104) + clockCenterOffsetY, 'timer_arrow_ms');
         this._arrowMs.setOrigin(0.5, 0.5);
+        this._arrowMs.setScale(S);
         this._arrowMs.setDepth(arrowMsCfg.depth || 3);
         this.add(this._arrowMs);
 
